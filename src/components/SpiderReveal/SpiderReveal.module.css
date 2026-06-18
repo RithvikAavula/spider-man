@@ -1,0 +1,78 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Thread: anchored at viewport top-center, height set by JS */
+.thread {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.75)
+  );
+  border-radius: 2px;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+}
+
+/*
+  Figure: GSAP owns transform entirely.
+  NO transform in CSS — use margin-left to center instead.
+  Width matches half of spiderImg max width (280/2 = 140px).
+*/
+.figure {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin-left: -170px;
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+}
+
+/* Knot at the very top of figure, connects thread bottom to Spider-Man */
+.knot {
+  width: 7px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 3px;
+  flex-shrink: 0;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+}
+
+/* No flip — Spider-Man hangs naturally, thread connects at his head */
+.flipWrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.spiderImg {
+  width: clamp(200px, 22vw, 340px);
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+@media (max-width: 900px) {
+  .figure { margin-left: -105px; width: 210px; }
+  .spiderImg { width: clamp(140px, 26vw, 210px); }
+  .thread { width: 2px; }
+}
+
+@media (max-width: 600px) {
+  .overlay { display: none; }
+}

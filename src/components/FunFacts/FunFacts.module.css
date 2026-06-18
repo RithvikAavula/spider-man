@@ -1,0 +1,130 @@
+.section {
+  position: relative;
+  padding: 100px 40px;
+  background: transparent;
+  overflow: hidden;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(226,54,54,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.tag {
+  font-size: 0.72rem;
+  letter-spacing: 6px;
+  color: var(--spiderman-red);
+  margin-bottom: 16px;
+  font-family: var(--font-heading);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5rem);
+  letter-spacing: 0.1em;
+}
+
+.red { color: var(--spiderman-red); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto 80px;
+}
+
+.factCard {
+  position: relative;
+  padding: 40px 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  text-align: center;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.factCard:hover {
+  border-color: rgba(226,54,54,0.4);
+  transform: translateY(-6px);
+}
+
+.factCard:hover .factGlow { opacity: 1; }
+
+.factIcon { font-size: 2.4rem; margin-bottom: 16px; display: block; }
+
+.factNum {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  color: var(--spiderman-red);
+  line-height: 1;
+  margin-bottom: 12px;
+  letter-spacing: 0.05em;
+}
+
+.factLabel {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+  font-family: var(--font-heading);
+}
+
+.factGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(226,54,54,0.08) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.quote {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+.quoteMark {
+  font-family: var(--font-display);
+  font-size: 8rem;
+  color: var(--spiderman-red);
+  line-height: 0.5;
+  opacity: 0.3;
+  margin-bottom: -20px;
+  display: block;
+}
+
+.quoteText {
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.8);
+  font-style: italic;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.quoteAuthor {
+  font-size: 0.78rem;
+  letter-spacing: 4px;
+  color: var(--spiderman-red);
+  text-transform: uppercase;
+  font-family: var(--font-heading);
+}
+
+@media (max-width: 768px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .section { padding: 80px 20px; }
+}
+
+@media (max-width: 480px) {
+  .grid { grid-template-columns: 1fr; }
+}

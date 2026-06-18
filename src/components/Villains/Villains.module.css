@@ -1,0 +1,142 @@
+.section {
+  position: relative;
+  padding: 100px 40px;
+  background: transparent;
+  overflow: hidden;
+}
+
+.bgPattern {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(226,54,54,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(226,54,54,0.04) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.tag {
+  font-size: 0.72rem; letter-spacing: 6px;
+  color: var(--spiderman-red); margin-bottom: 16px; font-family: var(--font-heading);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5rem); letter-spacing: 0.1em;
+}
+
+.red { color: var(--spiderman-red); }
+
+.sub {
+  color: rgba(255,255,255,0.4); font-size: 0.9rem;
+  margin-top: 12px; letter-spacing: 1px;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── Card ── */
+.card {
+  position: relative;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(10,0,0,0.5);
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.card:hover { border-color: var(--villain-color); transform: translateY(-4px); }
+.card:hover .smoke { opacity: 0.6; animation-play-state: running; }
+
+.cardBg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--villain-color) 5%, transparent) 0%, transparent 60%);
+}
+
+.cardInner {
+  position: relative; z-index: 2;
+  display: flex; gap: 18px; padding: 22px;
+}
+
+.cardLeft {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  width: 56px; flex-shrink: 0;
+}
+
+.icon {
+  font-size: 2.2rem;
+  filter: drop-shadow(0 0 8px var(--villain-color)); z-index: 1;
+}
+
+.smoke {
+  position: absolute; inset: -8px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--villain-color) 20%, transparent) 0%, transparent 70%);
+  filter: blur(8px); opacity: 0;
+  animation: smokeAnim 3s ease-in-out infinite paused;
+  transition: opacity 0.4s;
+}
+
+@keyframes smokeAnim {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.4); }
+}
+
+.cardRight { flex: 1; }
+
+.realName {
+  font-size: 0.62rem; letter-spacing: 3px;
+  color: var(--villain-color); text-transform: uppercase;
+  margin-bottom: 5px; font-family: var(--font-heading); opacity: 0.8;
+}
+
+.villainName {
+  font-family: var(--font-display);
+  font-size: 1.4rem; letter-spacing: 0.05em; margin-bottom: 8px;
+}
+
+.desc {
+  font-size: 0.8rem; color: rgba(255,255,255,0.42);
+  line-height: 1.7; margin-bottom: 14px;
+}
+
+.threatRow { display: flex; align-items: center; gap: 8px; }
+
+.threatLabel {
+  font-size: 0.58rem; letter-spacing: 2px;
+  color: rgba(255,255,255,0.28); flex-shrink: 0; font-family: var(--font-heading);
+}
+
+.threatBar {
+  flex: 1; height: 3px;
+  background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden;
+}
+
+.threatFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--spiderman-red), var(--villain-color));
+  border-radius: 3px; box-shadow: 0 0 8px var(--villain-color);
+}
+
+.threatVal {
+  font-size: 0.7rem; color: var(--villain-color);
+  font-family: var(--font-display); letter-spacing: 1px;
+}
+
+.glitchLine {
+  position: absolute; left: 0; right: 0;
+  height: 1px; background: var(--villain-color);
+  bottom: 0; opacity: 0.5;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s;
+}
+.card:hover .glitchLine { transform: scaleX(1); }
+
+@media (max-width: 900px) {
+  .section { padding: 80px 20px; }
+}

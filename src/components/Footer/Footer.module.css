@@ -1,0 +1,212 @@
+.footer {
+  position: relative;
+  background: transparent;
+  border-top: 1px solid rgba(226,54,54,0.15);
+  overflow: hidden;
+}
+
+.webCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 40px 60px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+  gap: 48px;
+}
+
+.brand {}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.logoImg {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: drop-shadow(0 0 8px rgba(226,54,54,0.7));
+  border: 1px solid rgba(226,54,54,0.4);
+}
+
+.logo span {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.2em;
+  color: #fff;
+}
+
+.brandDesc {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  max-width: 260px;
+}
+
+.socials {
+  display: flex;
+  gap: 12px;
+}
+
+.social {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.social:hover {
+  border-color: var(--spiderman-red);
+  color: var(--spiderman-red);
+  background: rgba(226,54,54,0.1);
+}
+
+.linkGroup {}
+
+.linkTitle {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--spiderman-red);
+  margin-bottom: 20px;
+}
+
+.linkList { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+.link {
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.4);
+  transition: color 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.link:hover { color: rgba(255,255,255,0.85); }
+
+.newsletterDesc {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.inputRow {
+  display: flex;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.emailInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 10px 14px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-family: var(--font-body);
+}
+
+.emailInput::placeholder { color: rgba(255,255,255,0.25); }
+
+.submitBtn {
+  background: var(--spiderman-red);
+  color: #fff;
+  border: none;
+  padding: 0 16px;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+
+.submitBtn:hover { background: var(--accent-red); }
+
+.quoteStrip {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding: 14px 0;
+  background: rgba(226,54,54,0.04);
+}
+
+.quoteScroll {
+  display: flex;
+  white-space: nowrap;
+  animation: scrollQuotes 30s linear infinite;
+}
+
+.quoteItem {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.3);
+  padding: 0 20px;
+}
+
+@keyframes scrollQuotes {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.bottom span {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 1024px) {
+  .container { grid-template-columns: 1fr 1fr 1fr; }
+  .brand { grid-column: span 3; }
+}
+
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr 1fr;
+    padding: 60px 24px 40px;
+    gap: 32px;
+  }
+  .brand { grid-column: span 2; }
+  .newsletter { grid-column: span 2; }
+}
+
+@media (max-width: 640px) {
+  .container { grid-template-columns: 1fr; padding: 48px 20px 32px; gap: 28px; }
+  .brand { grid-column: 1; }
+  .newsletter { grid-column: 1; }
+  .bottom { flex-direction: column; text-align: center; padding: 16px 20px; gap: 8px; }
+  .bottom span { font-size: 0.65rem; }
+  .quoteItem { font-size: 0.7rem; }
+  .socials { gap: 8px; }
+  .inputRow { flex-direction: row; }
+}

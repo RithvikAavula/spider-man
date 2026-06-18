@@ -1,0 +1,344 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.cityBg {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.skyGradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, rgba(27,60,136,0.15) 0%, rgba(5,5,5,0.6) 70%);
+  z-index: 1;
+}
+
+.cityLights {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: radial-gradient(ellipse at 30% 100%, rgba(226,54,54,0.1) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 100%, rgba(27,60,136,0.15) 0%, transparent 50%);
+  z-index: 2;
+}
+
+.buildings {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  z-index: 2;
+}
+
+.cloudsLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cloud {
+  position: absolute;
+  border-radius: 50px;
+  background: rgba(255,255,255,0.03);
+  filter: blur(20px);
+  width: 200px;
+  height: 60px;
+}
+
+.cloud::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: 40px;
+  width: 100px;
+  height: 70px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 50%;
+  filter: blur(15px);
+}
+
+.rain {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.raindrop {
+  position: absolute;
+  top: -20px;
+  width: 1px;
+  height: 15px;
+  background: linear-gradient(to bottom, transparent, rgba(174,214,241,0.5));
+  animation: rain linear infinite;
+}
+
+@keyframes rain {
+  0% { transform: translateY(-20px) rotate(10deg); }
+  100% { transform: translateY(110vh) rotate(10deg); }
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  background: var(--spiderman-red);
+  border-radius: 50%;
+  animation: floatParticle ease-in-out infinite;
+}
+
+@keyframes floatParticle {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+  50% { transform: translateY(-30px) scale(1.5); opacity: 0.7; }
+}
+
+.webDecor {
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 400px;
+  height: 400px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.spiderLogo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  will-change: transform;
+}
+
+.logoSvg {
+  width: clamp(80px, 12vw, 150px);
+  height: clamp(80px, 12vw, 150px);
+  animation: logoFloat 4s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% { filter: drop-shadow(0 0 20px rgba(226,54,54,0.6)); transform: translateY(0); }
+  50% { filter: drop-shadow(0 0 50px rgba(226,54,54,1)); transform: translateY(-12px); }
+}
+
+.content {
+  position: relative;
+  z-index: 6;
+  text-align: center;
+  max-width: 900px;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.heroTag {
+  font-family: var(--font-cinzel);
+  font-size: 0.6rem;
+  letter-spacing: 7px;
+  color: rgba(255,255,255,0.55);
+  text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 7px 22px;
+  backdrop-filter: blur(10px);
+  background: rgba(0,0,0,0.25);
+  font-weight: 400;
+}
+
+.heroTitle {
+  font-family: var(--font-cinzel);
+  font-size: clamp(2rem, 5.5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: 0.1em;
+  color: #fff;
+  font-weight: 900;
+  white-space: nowrap;
+  text-shadow:
+    0 0 60px rgba(226,54,54,0.5),
+    0 0 120px rgba(226,54,54,0.2),
+    0 4px 40px rgba(0,0,0,0.9);
+}
+.heroTitle span {
+  color: var(--spiderman-red);
+  text-shadow: 0 0 40px rgba(226,54,54,0.9);
+}
+
+.heroSub {
+  font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.5px;
+  max-width: 500px;
+  line-height: 1.9;
+  font-family: var(--font-playfair);
+  font-style: italic;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 6.5rem);
+  line-height: 1.0;
+  letter-spacing: 0.05em;
+  color: #fff;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.8);
+}
+
+.headingHighlight {
+  color: var(--spiderman-red);
+  text-shadow: 0 0 40px rgba(226,54,54,0.7), 0 0 80px rgba(226,54,54,0.3);
+}
+
+.subtitle {
+  font-size: clamp(0.85rem, 2vw, 1.05rem);
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 1px;
+  max-width: 560px;
+  line-height: 1.6;
+}
+
+.buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.btnPrimary {
+  position: relative;
+  padding: 14px 36px;
+  background: var(--spiderman-red);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+
+.btnPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(226,54,54,0.5);
+}
+
+.btnGlow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+}
+
+.btnSecondary {
+  padding: 14px 36px;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.05);
+  transition: all 0.2s;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+
+.btnSecondary:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.6);
+  transform: translateY(-2px);
+}
+
+.scrollHint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  opacity: 0.4;
+  animation: fadeInOut 2s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+.scrollLine {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.6));
+  animation: scrollPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+.scrollHint span {
+  font-size: 0.6rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  font-family: var(--font-cinzel);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.7) 100%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.bottomFade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(to bottom, transparent, rgba(5,5,5,0.5));
+  z-index: 7;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .buttons { flex-direction: column; align-items: center; }
+  .btnPrimary, .btnSecondary { width: 220px; text-align: center; }
+  .webDecor { display: none; }
+  .heroTitle { white-space: normal; text-align: center; }
+  .content { padding: 0 16px; gap: 14px; }
+  .heroTag { font-size: 0.52rem; letter-spacing: 4px; padding: 6px 14px; }
+  .heroSub { font-size: 0.82rem; }
+  .scrollHint { margin-top: 8px; }
+}
+
+@media (max-width: 480px) {
+  .heroTitle { font-size: clamp(2.2rem, 10vw, 3rem); }
+  .spiderLogo { display: none; }
+}
